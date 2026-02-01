@@ -1,10 +1,11 @@
 ---
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="hero" id="hero">
   <div class="hero__bg">
     <img
-      src="/images/hero-landscape.jpg"
+      src={`${base}/images/hero-landscape.jpg`}
       alt="Western Ghats landscape with grassland, forest canopy, and laterite cliffs"
       loading="eager"
       fetchpriority="high"
