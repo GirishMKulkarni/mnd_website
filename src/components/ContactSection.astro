@@ -1,0 +1,172 @@
+---
+const links = [
+  {
+    label: 'Email',
+    href: 'mailto:mndatar@aripune.org',
+    text: 'mndatar@aripune.org',
+    icon: 'email',
+  },
+  {
+    label: 'Google Scholar',
+    href: 'https://scholar.google.com/citations?user=pM6x6R4AAAAJ&hl=en',
+    text: 'Google Scholar Profile',
+    icon: 'scholar',
+  },
+  {
+    label: 'ARI Profile',
+    href: 'https://aripune.res.in/scientist/dr-mandar-datar/',
+    text: 'Agharkar Research Institute',
+    icon: 'web',
+  },
+];
+---
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact__grid reveal">
+      <div class="contact__info">
+        <span class="label contact__label">Get in Touch</span>
+        <h2 class="contact__heading">Contact</h2>
+        <p class="contact__address">
+          Biodiversity &amp; Paleobiology Group<br />
+          Agharkar Research Institute<br />
+          G.G. Agarkar Road, Pune 411&nbsp;004<br />
+          Maharashtra, India
+        </p>
+      </div>
+
+      <div class="contact__links">
+        {links.map(link => (
+          <a href={link.href} class="contact__link" target={link.href.startsWith('mailto') ? undefined : '_blank'} rel={link.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}>
+            <span class="contact__link-icon">
+              {link.icon === 'email' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="M22 4L12 13 2 4"/>
+                </svg>
+              )}
+              {link.icon === 'scholar' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 14l-8-5 8-5 8 5-8 5z"/>
+                  <path d="M20 9v7a4 4 0 01-4 4H8a4 4 0 01-4-4V9"/>
+                </svg>
+              )}
+              {link.icon === 'web' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                </svg>
+              )}
+            </span>
+            <span class="contact__link-info">
+              <span class="contact__link-label label">{link.label}</span>
+              <span class="contact__link-text">{link.text}</span>
+            </span>
+            <svg class="contact__link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17L17 7M17 7H7M17 7v10"/>
+            </svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--laterite-brown);
+    color: var(--white);
+    padding-bottom: var(--space-xl);
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+
+  .contact__label {
+    color: var(--dry-grass-gold-light);
+  }
+
+  .contact__heading {
+    color: var(--white);
+    margin-bottom: var(--space-lg);
+  }
+
+  .contact__address {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+  }
+
+  .contact__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .contact__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all var(--transition-fast);
+  }
+
+  .contact__link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+    transform: translateX(4px);
+  }
+
+  .contact__link-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--dry-grass-gold-light);
+  }
+
+  .contact__link-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact__link-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.65rem;
+    margin-bottom: 2px;
+  }
+
+  .contact__link-text {
+    font-size: 0.92rem;
+  }
+
+  .contact__link-arrow {
+    flex-shrink: 0;
+    opacity: 0.3;
+    transition: opacity var(--transition-fast);
+  }
+
+  .contact__link:hover .contact__link-arrow {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 768px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+</style>

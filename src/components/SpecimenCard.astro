@@ -1,0 +1,99 @@
+---
+interface Props {
+  title: string;
+  authors: string;
+  journal: string;
+  year: number;
+  citations: number;
+}
+
+const { title, authors, journal, year, citations } = Astro.props;
+---
+
+<article class="specimen">
+  <div class="specimen__corner"></div>
+  <span class="specimen__year label">{year}</span>
+  <h4 class="specimen__title">{title}</h4>
+  <p class="specimen__authors">{authors}</p>
+  <p class="specimen__journal">{journal}</p>
+  <div class="specimen__footer">
+    <span class="specimen__citations label">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 15l4-8 4 4 4-6 4 10"/>
+      </svg>
+      {citations} citations
+    </span>
+  </div>
+</article>
+
+<style>
+  .specimen {
+    min-width: 300px;
+    max-width: 340px;
+    background: var(--white);
+    border: 1px solid rgba(107, 66, 38, 0.15);
+    border-radius: 4px;
+    padding: var(--space-lg);
+    position: relative;
+    flex-shrink: 0;
+    transition: transform var(--transition-med), box-shadow var(--transition-med);
+  }
+
+  .specimen:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .specimen__corner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, transparent 50%, rgba(196, 162, 69, 0.12) 50%);
+  }
+
+  .specimen__year {
+    display: inline-block;
+    margin-bottom: var(--space-sm);
+    color: var(--laterite-brown);
+    font-size: 0.7rem;
+  }
+
+  .specimen__title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: var(--space-sm);
+    color: var(--text);
+  }
+
+  .specimen__authors {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: var(--space-xs);
+  }
+
+  .specimen__journal {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--forest-green);
+    font-style: italic;
+    margin-bottom: var(--space-md);
+  }
+
+  .specimen__footer {
+    display: flex;
+    align-items: center;
+    padding-top: var(--space-sm);
+    border-top: 1px dashed rgba(0, 0, 0, 0.08);
+  }
+
+  .specimen__citations {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+  }
+</style>

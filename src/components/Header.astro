@@ -1,0 +1,198 @@
+---
+const navLinks = [
+  { href: '#about', label: 'About' },
+  { href: '#research', label: 'Research' },
+  { href: '#publications', label: 'Publications' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#books', label: 'Books' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="header" id="header">
+  <div class="header__inner container">
+    <a href="#" class="header__logo" aria-label="Go to top">
+      <!-- Leaf icon -->
+      <svg class="header__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2C10 7 7 10 5 15C3 20 7 23 12 23C17 23 21 20 19 15C17 10 14 7 12 2Z" fill="currentColor" opacity="0.85"/>
+        <path d="M12 5C12 5 9 11 12 18" stroke="var(--bg)" stroke-width="0.7" fill="none"/>
+      </svg>
+      <span class="header__name">Dr. Mandar N. Datar</span>
+    </a>
+
+    <button class="header__toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="header__nav" id="nav">
+      <ul class="header__links">
+        {navLinks.map(link => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: var(--space-md) 0;
+    transition: background-color 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;
+  }
+
+  .header--solid {
+    background-color: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    text-decoration: none;
+    color: var(--white);
+    transition: color var(--transition-fast);
+  }
+
+  .header--solid .header__logo {
+    color: var(--text);
+  }
+
+  .header__icon {
+    width: 28px;
+    height: 28px;
+    color: var(--forest-green);
+  }
+
+  .header__name {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .header__nav ul {
+    display: flex;
+    list-style: none;
+    gap: var(--space-lg);
+  }
+
+  .header__nav a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    transition: color var(--transition-fast);
+    position: relative;
+  }
+
+  .header--solid .header__nav a {
+    color: var(--text-light);
+  }
+
+  .header__nav a:hover {
+    color: var(--dry-grass-gold);
+  }
+
+  .header__nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--dry-grass-gold);
+    transition: width var(--transition-fast);
+  }
+
+  .header__nav a:hover::after {
+    width: 100%;
+  }
+
+  /* Mobile toggle */
+  .header__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .header__toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    transition: all var(--transition-fast);
+  }
+
+  .header--solid .header__toggle span {
+    background: var(--text);
+  }
+
+  @media (max-width: 768px) {
+    .header__toggle {
+      display: flex;
+    }
+
+    .header__nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 280px;
+      height: 100vh;
+      background: var(--bg);
+      padding: var(--space-3xl) var(--space-lg);
+      transition: right var(--transition-med);
+      box-shadow: -5px 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .header__nav.open {
+      right: 0;
+    }
+
+    .header__nav ul {
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .header__nav a {
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('.header__toggle');
+  const nav = document.querySelector('#nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+    // Close on link click
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

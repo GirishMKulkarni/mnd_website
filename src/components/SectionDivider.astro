@@ -1,0 +1,66 @@
+---
+interface Props {
+  variant?: 'grass' | 'forest' | 'rock';
+  flip?: boolean;
+}
+
+const { variant = 'grass', flip = false } = Astro.props;
+
+const colors = {
+  grass: 'var(--bg)',
+  forest: 'var(--bg)',
+  rock: 'var(--laterite-brown)',
+};
+
+const bgColors = {
+  grass: 'transparent',
+  forest: 'transparent',
+  rock: 'transparent',
+};
+---
+
+<div class:list={['divider', `divider--${variant}`, { 'divider--flip': flip }]}>
+  {variant === 'grass' && (
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C120,65 240,20 360,45 C480,70 600,25 720,40 C840,55 960,20 1080,35 C1200,50 1320,30 1440,40 L1440,80 L0,80Z" fill={colors[variant]} />
+    </svg>
+  )}
+  {variant === 'forest' && (
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,50 C180,20 360,60 540,30 C720,0 900,50 1080,25 C1260,0 1380,40 1440,30 L1440,80 L0,80Z" fill={colors[variant]} />
+    </svg>
+  )}
+  {variant === 'rock' && (
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,35 C100,55 200,25 360,40 C520,55 640,20 800,45 C960,70 1100,15 1280,35 C1380,45 1420,30 1440,35 L1440,80 L0,80Z" fill={colors[variant]} />
+    </svg>
+  )}
+</div>
+
+<style>
+  .divider {
+    width: 100%;
+    line-height: 0;
+    margin-top: -1px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .divider svg {
+    width: 100%;
+    height: 60px;
+    display: block;
+  }
+
+  .divider--flip {
+    transform: scaleY(-1);
+    margin-top: 0;
+    margin-bottom: -1px;
+  }
+
+  @media (max-width: 768px) {
+    .divider svg {
+      height: 40px;
+    }
+  }
+</style>

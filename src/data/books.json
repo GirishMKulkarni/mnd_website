@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Wild Orchids of Northern Western Ghats",
+    "year": 2010,
+    "coauthors": "S. Pande, N. Sant, V. Vishwasrao",
+    "description": "A comprehensive field guide to orchid diversity in the Northern Western Ghats region, with identification keys and habitat descriptions.",
+    "color": "#3D6B35"
+  },
+  {
+    "title": "Manual For Field Botany",
+    "year": 2010,
+    "coauthors": "V.S. Ghate, H.D. Sane",
+    "description": "Practical handbook for botanical field techniques including collection, preservation, and identification methods.",
+    "color": "#6B4226"
+  },
+  {
+    "title": "Flora of Bhagwan Mahavir National Park and Adjoining Areas, Goa",
+    "year": 2013,
+    "coauthors": "P. Lakshminarasimhan",
+    "description": "Detailed floristic account of the Bhagwan Mahavir (Molem) National Park based on extensive field surveys.",
+    "color": "#3D6B35"
+  },
+  {
+    "title": "Forest Foods of Northern Western Ghats",
+    "year": 2016,
+    "coauthors": "A.S. Upadhye",
+    "description": "Documentation of wild edible plants and forest food resources used by local communities in the Northern Western Ghats.",
+    "color": "#C4A245"
+  },
+  {
+    "title": "Seeds of Western India",
+    "year": 2016,
+    "coauthors": "S. Pande",
+    "description": "Illustrated guide to seed morphology and identification of plant species from Western India.",
+    "color": "#6B4226"
+  },
+  {
+    "title": "The Genus Capparis L. in India",
+    "year": 2020,
+    "coauthors": "S. Maurya, R.K. Choudhary",
+    "description": "Taxonomic monograph of the genus Capparis across the Indian subcontinent with molecular and morphological data.",
+    "color": "#3D6B35"
+  },
+  {
+    "title": "Compendium of Raw Botanical Drugs of Maharashtra",
+    "year": 2020,
+    "coauthors": "A.S. Upadhye",
+    "description": "Reference work on crude botanical drugs from Maharashtra with authentication protocols and quality parameters.",
+    "color": "#C4A245"
+  }
+]

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.DS_Store
+*.log
+.playwright-mcp/
+IMG_20260117_174420659_HDR.jpg
+EXTRACTED_CONTENT.txt
