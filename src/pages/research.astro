@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import LabIdentity from '../components/LabIdentity.astro';
+import ResearchSection from '../components/ResearchSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+---
+
+<BaseLayout title="Research — Rock Outcrop Ecology Lab" activeNav="research">
+  <PageHeader
+    label="Our Science"
+    title="Research"
+    subtitle="Investigating the ecology, diversity, and conservation of plant communities across the Northern Western Ghats."
+  />
+  <LabIdentity />
+  <SectionDivider variant="forest" flip />
+  <ResearchSection />
+  <SectionDivider variant="grass" />
+  <ProjectsSection />
+</BaseLayout>

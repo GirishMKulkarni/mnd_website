@@ -1,10 +1,14 @@
 ---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
 interface Props {
   title: string;
   description?: string;
+  activeNav?: string;
 }
 
-const { title, description = "Scientist-E at Agharkar Research Institute, Pune — Plant Taxonomy, Western Ghats Ecology, Conservation Biology" } = Astro.props;
+const { title, description = "Rock Outcrop Ecology Lab (ROEL) — Agharkar Research Institute, Pune", activeNav = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 <!DOCTYPE html>
@@ -30,7 +34,11 @@ const base = import.meta.env.BASE_URL;
   </style>
 </head>
 <body>
-  <slot />
+  <Header activeNav={activeNav} />
+  <main>
+    <slot />
+  </main>
+  <Footer />
 
   <!-- Scroll Reveal + Parallax -->
   <script>
@@ -69,12 +77,18 @@ const base = import.meta.env.BASE_URL;
 
     // Header background on scroll
     const header = document.querySelector('.header') as HTMLElement | null;
+    const hasHero = !!document.querySelector('.hero');
     if (header) {
-      const onScroll = () => {
-        header.classList.toggle('header--solid', window.scrollY > 80);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      if (!hasHero) {
+        // Inner pages: always solid header
+        header.classList.add('header--solid');
+      } else {
+        const onScroll = () => {
+          header.classList.toggle('header--solid', window.scrollY > 80);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
     }
   </script>
 </body>

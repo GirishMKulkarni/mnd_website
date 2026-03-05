@@ -1,0 +1,71 @@
+{
+  "pi": {
+    "name": "Dr. Mandar N. Datar",
+    "position": "Scientist - E",
+    "department": "Biodiversity & Paleobiology Group",
+    "institute": "Agharkar Research Institute, Pune",
+    "education": [
+      "Ph.D., Pune University (2007)",
+      "M.Sc. Plant Taxonomy"
+    ],
+    "expertise": [
+      "Plant Taxonomy & Ecology",
+      "Western Ghats Flora",
+      "Conservation Biology"
+    ],
+    "affiliations": [
+      "IUCN SSC-Western Ghats Plant Specialist Group"
+    ],
+    "bio": [
+      "Dr. Mandar Datar is a Scientist-E at the Agharkar Research Institute, Pune, with over 20 years of experience in plant taxonomy and ecology. His research spans the Northern Western Ghats — one of the world's eight \"hottest\" biodiversity hotspots — where he documents plant diversity across grasslands, forests, and rocky plateaus.",
+      "His Ph.D. research at the Botanical Survey of India produced a detailed floristic account of Bhagwan Mahavir (Molem) National Park, Goa. Since joining ARI in 2010, he has led multiple research projects on conservation of endemic orchids, desiccation-tolerant grasses, wild edible plants, and medicinal plant resources.",
+      "Dr. Datar serves as a nominated member of the IUCN SSC-Western Ghats Plant Specialist Group and participates in Maharashtra's Grassland and Fodder Study Group. His outreach includes public lectures, regional media publications, and a certificate course in home gardening."
+    ],
+    "links": {
+      "email": "mndatar@aripune.org",
+      "scholar": "https://scholar.google.com/citations?user=pM6x6R4AAAAJ&hl=en",
+      "institute": "https://aripune.res.in/scientist/dr-mandar-datar/"
+    }
+  },
+  "currentStudents": [
+    {
+      "name": "Student Name",
+      "topic": "Research topic — to be updated",
+      "status": "Ph.D. Scholar",
+      "type": "phd"
+    },
+    {
+      "name": "Student Name",
+      "topic": "Research topic — to be updated",
+      "status": "Ph.D. Scholar",
+      "type": "phd"
+    }
+  ],
+  "pastStudents": [
+    {
+      "name": "Aboli Kulkarni",
+      "topic": "Plant life between inundation and desiccation: a study on rock outcrops of Northern Western Ghats, India",
+      "status": "Ph.D. Completed",
+      "type": "phd"
+    },
+    {
+      "name": "Bhushan Shigwan",
+      "topic": "Forests of Northern Western Ghats: diversity, composition and effect of disturbances on tree diversity",
+      "status": "Ph.D. Completed",
+      "type": "phd"
+    },
+    {
+      "name": "Smrithy Vijayan",
+      "topic": "Study of cliff dwelling vascular chasmophytes from Northern Western Ghats with special emphasis on desiccation tolerant species",
+      "status": "Ph.D. Completed",
+      "type": "phd"
+    }
+  ],
+  "achievements": [
+    {
+      "student": "Placeholder",
+      "achievement": "Placeholder achievement — to be updated",
+      "year": 2024
+    }
+  ]
+}

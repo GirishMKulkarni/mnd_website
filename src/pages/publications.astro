@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import LabNews from '../components/LabNews.astro';
+import YearwisePublications from '../components/YearwisePublications.astro';
+---
+
+<BaseLayout title="Publications — Rock Outcrop Ecology Lab" activeNav="publications">
+  <PageHeader
+    label="Our Work"
+    title="Publications"
+    subtitle="Research contributions across plant taxonomy, ecology, and conservation biology."
+  />
+  <LabNews />
+  <SectionDivider variant="grass" />
+  <YearwisePublications />
+</BaseLayout>

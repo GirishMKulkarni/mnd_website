@@ -1,0 +1,107 @@
+---
+const coreQuestions = [
+  'How do plant communities on rock outcrops survive extreme seasonal desiccation and inundation?',
+  'What drives species endemism and diversity patterns across the Northern Western Ghats?',
+  'How can molecular phylogenetics resolve taxonomic relationships in key plant groups?',
+  'What are effective strategies for ex-situ conservation of threatened endemic species?',
+  'How do anthropogenic disturbances affect endemic plant populations and community structure?',
+];
+---
+
+<section class="section lab-identity" id="about-lab">
+  <div class="container">
+    <div class="lab-identity__grid reveal">
+      <div class="lab-identity__about">
+        <span class="label">About the Lab</span>
+        <h2>Rock Outcrop Ecology Lab</h2>
+        <p>
+          The Rock Outcrop Ecology Lab (ROEL) at Agharkar Research Institute, Pune,
+          investigates the ecology, diversity, and conservation of plant communities
+          across the Northern Western Ghats &mdash; one of the world's eight "hottest"
+          biodiversity hotspots. Our research spans laterite plateaus, grasslands,
+          and forests, documenting plant diversity and developing conservation strategies.
+        </p>
+        <p>
+          Led by Dr. Mandar N. Datar, the lab combines field ecology, plant taxonomy,
+          molecular phylogenetics, and ethnobotany to understand how plants adapt to
+          extreme environments and how we can protect them for the future.
+        </p>
+      </div>
+      <div class="lab-identity__questions">
+        <h3>Core Research Questions</h3>
+        <ul class="lab-identity__list">
+          {coreQuestions.map(q => (
+            <li>{q}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lab-identity {
+    background: var(--bg);
+  }
+
+  .lab-identity__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+
+  .lab-identity__about .label {
+    display: block;
+    color: var(--dry-grass-gold);
+    margin-bottom: var(--space-sm);
+  }
+
+  .lab-identity__about h2 {
+    margin-bottom: var(--space-lg);
+  }
+
+  .lab-identity__about p {
+    color: var(--text-light);
+    margin-bottom: var(--space-md);
+  }
+
+  .lab-identity__questions h3 {
+    margin-bottom: var(--space-lg);
+    font-size: 1.3rem;
+  }
+
+  .lab-identity__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .lab-identity__list li {
+    position: relative;
+    padding-left: var(--space-lg);
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .lab-identity__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dry-grass-gold);
+    opacity: 0.6;
+  }
+
+  @media (max-width: 768px) {
+    .lab-identity__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+</style>

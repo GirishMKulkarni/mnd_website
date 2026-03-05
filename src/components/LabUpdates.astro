@@ -1,0 +1,76 @@
+---
+import updates from '../data/updates.json';
+---
+
+<section class="section lab-updates" id="updates">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">What's New</span>
+      <h2>Lab Updates</h2>
+      <p>Recent news and activities from the Rock Outcrop Ecology Lab.</p>
+    </div>
+
+    <div class="lab-updates__grid">
+      {updates.map((update, i) => (
+        <article class="update-card reveal" style={`--delay: ${i * 0.12}s`}>
+          <span class="update-card__date label">
+            {new Date(update.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}
+          </span>
+          <h3 class="update-card__title">{update.title}</h3>
+          <p class="update-card__summary">{update.summary}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lab-updates {
+    background: var(--bg);
+  }
+
+  .lab-updates__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .update-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: var(--space-lg);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-top: 3px solid var(--dry-grass-gold);
+    transition: transform var(--transition-med), box-shadow var(--transition-med);
+    transition-delay: var(--delay);
+  }
+
+  .update-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  }
+
+  .update-card__date {
+    display: block;
+    color: var(--dry-grass-gold);
+    margin-bottom: var(--space-sm);
+  }
+
+  .update-card__title {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-sm);
+    line-height: 1.35;
+  }
+
+  .update-card__summary {
+    font-size: 0.92rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 480px) {
+    .lab-updates__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

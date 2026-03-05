@@ -1,5 +1,8 @@
 ---
 import projects from '../data/projects.json';
+
+const ongoingProjects = projects.filter(p => p.status === 'Ongoing');
+const pastProjects = projects.filter(p => p.status === 'Completed');
 ---
 
 <section class="section projects" id="projects">
@@ -10,41 +13,87 @@ import projects from '../data/projects.json';
       <p>Funded and institutional research initiatives advancing Western Ghats conservation.</p>
     </div>
 
-    <div class="projects__timeline">
-      <div class="projects__vine" aria-hidden="true"></div>
-      {projects.map((project, i) => (
-        <article class="project-card reveal" style={`--delay: ${i * 0.1}s`}>
-          <div class="project-card__dot" aria-hidden="true">
-            <span class:list={['project-card__status', { 'project-card__status--active': project.status === 'Ongoing' }]}>
-            </span>
-          </div>
-          <div class="project-card__content">
-            <div class="project-card__meta">
-              <span class:list={['project-card__badge label', { 'project-card__badge--active': project.status === 'Ongoing' }]}>
-                {project.status}
-              </span>
-              {project.amount && (
-                <span class="project-card__amount label">{project.amount}</span>
-              )}
-            </div>
-            <h3 class="project-card__title">{project.title}</h3>
-            <p class="project-card__funder">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-              </svg>
-              {project.funder}
-            </p>
-            <p class="project-card__desc">{project.description}</p>
-          </div>
-        </article>
-      ))}
-    </div>
+    {ongoingProjects.length > 0 && (
+      <div id="ongoing">
+        <h3 class="projects__subtitle reveal">Ongoing Projects</h3>
+        <div class="projects__timeline">
+          <div class="projects__vine" aria-hidden="true"></div>
+          {ongoingProjects.map((project, i) => (
+            <article class="project-card reveal" style={`--delay: ${i * 0.1}s`}>
+              <div class="project-card__dot" aria-hidden="true">
+                <span class="project-card__status project-card__status--active"></span>
+              </div>
+              <div class="project-card__content">
+                <div class="project-card__meta">
+                  <span class="project-card__badge project-card__badge--active label">{project.status}</span>
+                  {project.amount && (
+                    <span class="project-card__amount label">{project.amount}</span>
+                  )}
+                </div>
+                <h3 class="project-card__title">{project.title}</h3>
+                <p class="project-card__funder">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                  </svg>
+                  {project.funder}
+                </p>
+                <p class="project-card__desc">{project.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {pastProjects.length > 0 && (
+      <div id="past">
+        <h3 class="projects__subtitle projects__subtitle--past reveal">Past Projects</h3>
+        <div class="projects__timeline">
+          <div class="projects__vine" aria-hidden="true"></div>
+          {pastProjects.map((project, i) => (
+            <article class="project-card reveal" style={`--delay: ${i * 0.1}s`}>
+              <div class="project-card__dot" aria-hidden="true">
+                <span class="project-card__status"></span>
+              </div>
+              <div class="project-card__content">
+                <div class="project-card__meta">
+                  <span class="project-card__badge label">{project.status}</span>
+                  {project.amount && (
+                    <span class="project-card__amount label">{project.amount}</span>
+                  )}
+                </div>
+                <h3 class="project-card__title">{project.title}</h3>
+                <p class="project-card__funder">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                  </svg>
+                  {project.funder}
+                </p>
+                <p class="project-card__desc">{project.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
   </div>
 </section>
 
 <style>
   .projects {
     background: var(--bg-warm);
+  }
+
+  .projects__subtitle {
+    font-size: 1.3rem;
+    margin-bottom: var(--space-lg);
+    color: var(--forest-green);
+    text-align: center;
+  }
+
+  .projects__subtitle--past {
+    color: var(--text-light);
+    margin-top: var(--space-2xl);
   }
 
   .projects__timeline {

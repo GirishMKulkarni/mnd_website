@@ -1,5 +1,13 @@
 ---
 const base = import.meta.env.BASE_URL;
+
+const quickLinks = [
+  { href: `${base}/research/`, label: 'Research' },
+  { href: `${base}/publications/`, label: 'Publications' },
+  { href: `${base}/team/`, label: 'Team' },
+  { href: `${base}/positions/`, label: 'Positions' },
+  { href: `${base}/contact/`, label: 'Contact' },
+];
 ---
 
 <section class="hero" id="hero">
@@ -14,11 +22,19 @@ const base = import.meta.env.BASE_URL;
   <div class="hero__overlay"></div>
   <div class="hero__content container">
     <p class="hero__label label">Agharkar Research Institute, Pune</p>
-    <h1 class="hero__title">Dr. Mandar N. Datar</h1>
-    <p class="hero__role">Scientist &ndash; E &nbsp;&bull;&nbsp; Biodiversity &amp; Paleobiology Group</p>
-    <p class="hero__tagline">Exploring the flora of the Western Ghats &mdash; from laterite plateaus to forest canopies</p>
+    <h1 class="hero__title">Rock Outcrop Ecology Lab</h1>
+    <p class="hero__role">ROEL &nbsp;&bull;&nbsp; Biodiversity &amp; Paleobiology Group</p>
+    <p class="hero__tagline">
+      Exploring the ecology and conservation of rock outcrops, grasslands, and forests
+      across the Northern Western Ghats &mdash; one of the world's most vital biodiversity hotspots.
+    </p>
     <div class="hero__accent"></div>
-    <a href="#about" class="hero__scroll" aria-label="Scroll to content">
+    <nav class="hero__quick-nav" aria-label="Quick navigation">
+      {quickLinks.map(link => (
+        <a href={link.href} class="hero__pill">{link.label}</a>
+      ))}
+    </nav>
+    <a href="#updates" class="hero__scroll" aria-label="Scroll to lab updates">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M12 5v14M5 12l7 7 7-7"/>
       </svg>
@@ -92,7 +108,7 @@ const base = import.meta.env.BASE_URL;
     font-size: 1.15rem;
     font-weight: 300;
     color: rgba(255, 255, 255, 0.9);
-    max-width: 540px;
+    max-width: 600px;
     line-height: 1.6;
   }
 
@@ -113,6 +129,32 @@ const base = import.meta.env.BASE_URL;
       width: 80px;
       opacity: 1;
     }
+  }
+
+  .hero__quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+
+  .hero__pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    padding: var(--space-xs) var(--space-md);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 100px;
+    transition: all var(--transition-fast);
+  }
+
+  .hero__pill:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--dry-grass-gold);
+    color: var(--dry-grass-gold-light);
   }
 
   .hero__scroll {

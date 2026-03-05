@@ -1,0 +1,193 @@
+---
+import team from '../data/team.json';
+const base = import.meta.env.BASE_URL;
+const pi = team.pi;
+---
+
+<section class="section pi" id="principal-investigator">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Lab Head</span>
+      <h2>Principal Investigator</h2>
+    </div>
+
+    <div class="pi__grid reveal">
+      <div class="pi__sidebar">
+        <div class="pi__photo">
+          <img
+            src={`${base}/images/profile.jpg`}
+            alt={pi.name}
+            width="500"
+            height="500"
+            loading="lazy"
+          />
+        </div>
+        <div class="pi__card">
+          <h4 class="pi__card-title">Quick Facts</h4>
+          <dl class="pi__facts">
+            <div class="pi__fact">
+              <dt class="label">Position</dt>
+              <dd>{pi.position}</dd>
+            </div>
+            <div class="pi__fact">
+              <dt class="label">Department</dt>
+              <dd>{pi.department}</dd>
+            </div>
+            <div class="pi__fact">
+              <dt class="label">Education</dt>
+              {pi.education.map(e => <dd>{e}</dd>)}
+            </div>
+            <div class="pi__fact">
+              <dt class="label">Expertise</dt>
+              {pi.expertise.map(e => <dd>{e}</dd>)}
+            </div>
+            <div class="pi__fact">
+              <dt class="label">Affiliations</dt>
+              {pi.affiliations.map(a => <dd>{a}</dd>)}
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="pi__text">
+        <h3>{pi.name}</h3>
+        {pi.bio.map(paragraph => (
+          <p>{paragraph}</p>
+        ))}
+        <div class="pi__links">
+          <a href={`mailto:${pi.links.email}`} class="pi__link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M22 4L12 13 2 4"/>
+            </svg>
+            {pi.links.email}
+          </a>
+          <a href={pi.links.scholar} target="_blank" rel="noopener noreferrer" class="pi__link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 14l-8-5 8-5 8 5-8 5z"/>
+              <path d="M20 9v7a4 4 0 01-4 4H8a4 4 0 01-4-4V9"/>
+            </svg>
+            Google Scholar
+          </a>
+          <a href={pi.links.institute} target="_blank" rel="noopener noreferrer" class="pi__link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+            </svg>
+            ARI Profile
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pi {
+    background: var(--bg);
+  }
+
+  .pi__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+
+  .pi__photo {
+    margin-bottom: var(--space-lg);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 3px solid var(--white);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .pi__photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .pi__card {
+    background: var(--white);
+    border: 1px solid rgba(196, 162, 69, 0.2);
+    border-radius: 8px;
+    padding: var(--space-lg);
+    position: relative;
+  }
+
+  .pi__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--forest-green), var(--dry-grass-gold), var(--laterite-brown));
+    border-radius: 8px 8px 0 0;
+  }
+
+  .pi__card-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--space-lg);
+  }
+
+  .pi__facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .pi__fact dt {
+    margin-bottom: var(--space-xs);
+  }
+
+  .pi__fact dd {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .pi__text h3 {
+    margin-bottom: var(--space-lg);
+  }
+
+  .pi__text p {
+    color: var(--text-light);
+    margin-bottom: var(--space-md);
+  }
+
+  .pi__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+
+  .pi__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--forest-green);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .pi__link:hover {
+    color: var(--dry-grass-gold);
+  }
+
+  @media (max-width: 768px) {
+    .pi__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+</style>

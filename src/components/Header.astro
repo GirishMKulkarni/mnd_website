@@ -1,23 +1,31 @@
 ---
+interface Props {
+  activeNav?: string;
+}
+
+const { activeNav = '' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
 const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#research', label: 'Research' },
-  { href: '#publications', label: 'Publications' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#books', label: 'Books' },
-  { href: '#contact', label: 'Contact' },
+  { href: `${base}/`, label: 'Home', id: 'home' },
+  {
+    href: `${base}/research/`, label: 'Research', id: 'research',
+    children: [
+      { href: `${base}/research/#ongoing`, label: 'Ongoing Projects' },
+      { href: `${base}/research/#past`, label: 'Past Projects' },
+    ],
+  },
+  { href: `${base}/publications/`, label: 'Publications', id: 'publications' },
+  { href: `${base}/team/`, label: 'Team', id: 'team' },
+  { href: `${base}/positions/`, label: 'Positions', id: 'positions' },
+  { href: `${base}/contact/`, label: 'Contact', id: 'contact' },
 ];
 ---
 
 <header class="header" id="header">
   <div class="header__inner container">
-    <a href="#" class="header__logo" aria-label="Go to top">
-      <!-- Leaf icon -->
-      <svg class="header__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M12 2C10 7 7 10 5 15C3 20 7 23 12 23C17 23 21 20 19 15C17 10 14 7 12 2Z" fill="currentColor" opacity="0.85"/>
-        <path d="M12 5C12 5 9 11 12 18" stroke="var(--bg)" stroke-width="0.7" fill="none"/>
-      </svg>
-      <span class="header__name">Dr. Mandar N. Datar</span>
+    <a href={`${base}/`} class="header__logo" aria-label="Go to home">
+      <span class="header__name">ROEL</span>
     </a>
 
     <button class="header__toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -27,7 +35,16 @@ const navLinks = [
     <nav class="header__nav" id="nav">
       <ul class="header__links">
         {navLinks.map(link => (
-          <li><a href={link.href}>{link.label}</a></li>
+          <li class:list={['header__item', { 'header__item--dropdown': link.children, 'header__item--active': activeNav === link.id }]}>
+            <a href={link.href}>{link.label}</a>
+            {link.children && (
+              <ul class="header__dropdown">
+                {link.children.map(child => (
+                  <li><a href={child.href}>{child.label}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
         ))}
       </ul>
     </nav>
@@ -70,25 +87,20 @@ const navLinks = [
     color: var(--text);
   }
 
-  .header__icon {
-    width: 28px;
-    height: 28px;
-    color: var(--forest-green);
-  }
-
   .header__name {
     font-family: var(--font-heading);
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     font-weight: 700;
+    letter-spacing: 0.05em;
   }
 
-  .header__nav ul {
+  .header__links {
     display: flex;
     list-style: none;
     gap: var(--space-lg);
   }
 
-  .header__nav a {
+  .header__item > a {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
@@ -99,15 +111,16 @@ const navLinks = [
     position: relative;
   }
 
-  .header--solid .header__nav a {
+  .header--solid .header__item > a {
     color: var(--text-light);
   }
 
-  .header__nav a:hover {
+  .header__item > a:hover,
+  .header__item--active > a {
     color: var(--dry-grass-gold);
   }
 
-  .header__nav a::after {
+  .header__item > a::after {
     content: '';
     position: absolute;
     bottom: -4px;
@@ -118,8 +131,54 @@ const navLinks = [
     transition: width var(--transition-fast);
   }
 
-  .header__nav a:hover::after {
+  .header__item > a:hover::after,
+  .header__item--active > a::after {
     width: 100%;
+  }
+
+  /* Dropdown */
+  .header__item--dropdown {
+    position: relative;
+  }
+
+  .header__dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    list-style: none;
+    background: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    padding: var(--space-sm) 0;
+    margin-top: var(--space-sm);
+    min-width: 180px;
+    z-index: 10;
+  }
+
+  .header__item--dropdown:hover .header__dropdown,
+  .header__item--dropdown:focus-within .header__dropdown {
+    display: block;
+  }
+
+  .header__dropdown a {
+    display: block;
+    padding: var(--space-sm) var(--space-md);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-light);
+    white-space: nowrap;
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+
+  .header__dropdown a:hover {
+    background: var(--bg-warm);
+    color: var(--dry-grass-gold);
   }
 
   /* Mobile toggle */
@@ -166,14 +225,37 @@ const navLinks = [
       right: 0;
     }
 
-    .header__nav ul {
+    .header__links {
       flex-direction: column;
       gap: var(--space-lg);
     }
 
-    .header__nav a {
+    .header__item > a {
       color: var(--text);
       font-size: 0.85rem;
+    }
+
+    /* Mobile dropdown: always visible, indented */
+    .header__dropdown {
+      display: block;
+      position: static;
+      transform: none;
+      background: none;
+      border: none;
+      box-shadow: none;
+      padding: var(--space-sm) 0 0 var(--space-md);
+      margin-top: var(--space-sm);
+      min-width: auto;
+    }
+
+    .header__dropdown a {
+      color: var(--text-light);
+      padding: var(--space-xs) 0;
+      font-size: 0.78rem;
+    }
+
+    .header__dropdown a:hover {
+      background: none;
     }
   }
 </style>

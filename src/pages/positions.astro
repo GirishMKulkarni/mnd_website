@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Positions — Rock Outcrop Ecology Lab" activeNav="positions">
+  <PageHeader
+    label="Join Us"
+    title="Positions"
+    subtitle="Opportunities to join the Rock Outcrop Ecology Lab."
+  />
+
+  <section class="section positions">
+    <div class="container container--narrow">
+      <div class="positions__content reveal">
+        <div class="positions__empty">
+          <svg class="positions__icon" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 36 L16 12 L24 20 L32 8 L40 36Z" stroke="currentColor" stroke-width="2" fill="none"/>
+            <path d="M12 36 L20 24 L28 30 L36 18" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+          </svg>
+          <h3>Current Openings</h3>
+          <p>There are no open positions at this time. Please check back later or reach out to express your interest.</p>
+        </div>
+
+        <div class="positions__apply reveal">
+          <h3>How to Apply</h3>
+          <p>
+            If you are interested in joining the lab as a Ph.D. student, project fellow,
+            or postdoctoral researcher, please send your CV and a brief statement of
+            research interests to the PI.
+          </p>
+          <a href={`${base}/contact/`} class="positions__link">
+            Contact Us
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .positions {
+    background: var(--bg);
+  }
+
+  .positions__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+  }
+
+  .positions__empty {
+    text-align: center;
+    padding: var(--space-2xl) var(--space-lg);
+    background: var(--bg-warm);
+    border-radius: 8px;
+    border: 1px dashed rgba(0, 0, 0, 0.1);
+  }
+
+  .positions__icon {
+    color: var(--dry-grass-gold);
+    margin-bottom: var(--space-md);
+    opacity: 0.5;
+  }
+
+  .positions__empty h3 {
+    margin-bottom: var(--space-md);
+  }
+
+  .positions__empty p {
+    color: var(--text-light);
+    max-width: 500px;
+    margin-inline: auto;
+  }
+
+  .positions__apply {
+    background: var(--white);
+    border-radius: 8px;
+    padding: var(--space-xl);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .positions__apply h3 {
+    margin-bottom: var(--space-md);
+  }
+
+  .positions__apply p {
+    color: var(--text-light);
+    margin-bottom: var(--space-lg);
+  }
+
+  .positions__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--forest-green);
+    text-decoration: none;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--forest-green);
+    border-radius: 4px;
+    transition: all var(--transition-fast);
+  }
+
+  .positions__link:hover {
+    background: var(--forest-green);
+    color: var(--white);
+  }
+</style>

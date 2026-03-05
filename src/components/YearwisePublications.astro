@@ -1,0 +1,200 @@
+---
+import publications from '../data/publications.json';
+import books from '../data/books.json';
+
+// Merge and tag type
+const articles = publications.map(p => ({ ...p, type: 'article' as const }));
+const bookItems = books.map(b => ({ ...b, type: 'book' as const }));
+const allItems = [...articles, ...bookItems];
+
+// Group by year descending
+const byYear = allItems.reduce((acc, item) => {
+  const y = item.year;
+  if (!acc[y]) acc[y] = [];
+  acc[y].push(item);
+  return acc;
+}, {} as Record<number, typeof allItems>);
+
+const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
+---
+
+<section class="section yearwise" id="yearwise-publications">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Herbarium Sheets &amp; Library</span>
+      <h2>Publications &amp; Books</h2>
+      <p>Research contributions across plant taxonomy, ecology, and conservation biology.</p>
+    </div>
+
+    {years.map(year => (
+      <div class="yearwise__year reveal">
+        <h3 class="yearwise__heading">{year}</h3>
+        <div class="yearwise__items">
+          {byYear[year].map(item => (
+            <article class:list={['yearwise__card', { 'yearwise__card--book': item.type === 'book' }]}>
+              <span class:list={['yearwise__type label', { 'yearwise__type--book': item.type === 'book' }]}>
+                {item.type === 'book' ? 'Book' : 'Article'}
+              </span>
+              <h4 class="yearwise__title">{item.title}</h4>
+              {'authors' in item && (
+                <p class="yearwise__authors">{item.authors}</p>
+              )}
+              {'coauthors' in item && (
+                <p class="yearwise__authors">with {item.coauthors}</p>
+              )}
+              {'journal' in item && (
+                <p class="yearwise__journal">{item.journal}</p>
+              )}
+              {'description' in item && item.type === 'book' && (
+                <p class="yearwise__desc">{item.description}</p>
+              )}
+              {'citations' in item && (
+                <span class="yearwise__citations label">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 15l4-8 4 4 4-6 4 10"/>
+                  </svg>
+                  {item.citations} citations
+                </span>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+
+    <div class="yearwise__cta reveal">
+      <a
+        href="https://scholar.google.com/citations?user=pM6x6R4AAAAJ&hl=en"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="yearwise__link"
+      >
+        View all on Google Scholar
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 17L17 7M17 7H7M17 7v10"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .yearwise {
+    background: var(--bg);
+  }
+
+  .yearwise__year {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .yearwise__heading {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--dry-grass-gold);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid rgba(196, 162, 69, 0.2);
+  }
+
+  .yearwise__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .yearwise__card {
+    background: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+    padding: var(--space-lg);
+    transition: transform var(--transition-med), box-shadow var(--transition-med);
+  }
+
+  .yearwise__card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  .yearwise__card--book {
+    border-left: 3px solid var(--forest-green);
+  }
+
+  .yearwise__type {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 100px;
+    background: rgba(196, 162, 69, 0.1);
+    color: var(--laterite-brown);
+    font-size: 0.6rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .yearwise__type--book {
+    background: rgba(61, 107, 53, 0.1);
+    color: var(--forest-green);
+  }
+
+  .yearwise__title {
+    font-size: 1rem;
+    line-height: 1.35;
+    margin-bottom: var(--space-sm);
+  }
+
+  .yearwise__authors {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: var(--space-xs);
+  }
+
+  .yearwise__journal {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--forest-green);
+    font-style: italic;
+    margin-bottom: var(--space-sm);
+  }
+
+  .yearwise__desc {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.5;
+    margin-bottom: var(--space-sm);
+  }
+
+  .yearwise__citations {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+  }
+
+  .yearwise__cta {
+    text-align: center;
+    margin-top: var(--space-xl);
+  }
+
+  .yearwise__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--forest-green);
+    text-decoration: none;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--forest-green);
+    border-radius: 4px;
+    transition: all var(--transition-fast);
+  }
+
+  .yearwise__link:hover {
+    background: var(--forest-green);
+    color: var(--white);
+  }
+
+  @media (max-width: 480px) {
+    .yearwise__items {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

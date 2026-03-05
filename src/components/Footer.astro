@@ -5,12 +5,18 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container">
     <div class="footer__inner">
-      <p class="footer__copy">
-        &copy; {year} Dr. Mandar N. Datar &mdash; Agharkar Research Institute, Pune
-      </p>
-      <p class="footer__note">
-        Biodiversity &amp; Paleobiology Group
-      </p>
+      <div class="footer__brand">
+        <p class="footer__copy">
+          &copy; {year} Rock Outcrop Ecology Lab (ROEL) &mdash; Agharkar Research Institute, Pune
+        </p>
+        <p class="footer__note">
+          Biodiversity &amp; Paleobiology Group
+        </p>
+      </div>
+      <div class="footer__funding">
+        <p class="footer__funding-label">Funding Support</p>
+        <p class="footer__funders">SERB &bull; Tata Power &bull; RGSTC &bull; Maharashtra Forest Dept</p>
+      </div>
     </div>
   </div>
 </footer>
@@ -28,7 +34,7 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: var(--space-sm);
+    gap: var(--space-md);
   }
 
   .footer__copy,
@@ -38,9 +44,32 @@ const year = new Date().getFullYear();
     letter-spacing: 0.04em;
   }
 
+  .footer__funding {
+    text-align: right;
+  }
+
+  .footer__funding-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.3);
+    margin-bottom: 2px;
+  }
+
+  .footer__funders {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
   @media (max-width: 768px) {
     .footer__inner {
       flex-direction: column;
+      text-align: center;
+    }
+
+    .footer__funding {
       text-align: center;
     }
   }
